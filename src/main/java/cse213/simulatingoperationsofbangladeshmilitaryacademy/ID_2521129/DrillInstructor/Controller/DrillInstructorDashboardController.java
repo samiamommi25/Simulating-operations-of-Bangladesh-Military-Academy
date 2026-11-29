@@ -28,9 +28,20 @@ public class DrillInstructorDashboardController {
 
     @FXML
     void drillEvaluationButtonOnAction(ActionEvent event) {
-        openScreen(DS_FOLDER + "DrillEvaluation.fxml", event);
-    }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    DS_FOLDER + "DrillEvaluationView.fxml"));
+            Parent root = loader.load();
+            DrillEvaluationController controller = loader.getController();
+            controller.initData(instructor);
 
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
     @FXML
     void rangeButtonOnAction(ActionEvent event) {
         openScreen(DS_FOLDER + "RangeQualification.fxml", event);
@@ -43,9 +54,20 @@ public class DrillInstructorDashboardController {
 
     @FXML
     void scheduleButtonOnAction(ActionEvent event) {
-        openScreen(DS_FOLDER + "ScheduleSession.fxml", event);
-    }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    DS_FOLDER + "ScheduleSessionView.fxml"));
+            Parent root = loader.load();
+            ScheduleSessionController controller = loader.getController();
+            controller.initData(instructor);
 
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
     @FXML
     void remedialButtonOnAction(ActionEvent event) {
         openScreen(DS_FOLDER + "RemedialTraining.fxml", event);
@@ -63,7 +85,19 @@ public class DrillInstructorDashboardController {
 
     @FXML
     void trainingIndexButtonOnAction(ActionEvent event) {
-        openScreen(DS_FOLDER + "TrainingIndex.fxml", event);
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    DS_FOLDER + "TrainingIndexView.fxml"));
+            Parent root = loader.load();
+            TrainingIndexController controller = loader.getController();
+            controller.initData(instructor);
+
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML

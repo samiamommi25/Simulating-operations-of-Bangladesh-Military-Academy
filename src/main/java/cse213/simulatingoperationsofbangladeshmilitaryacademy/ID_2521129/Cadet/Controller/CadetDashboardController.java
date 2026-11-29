@@ -63,7 +63,19 @@ public class CadetDashboardController {
 
     @FXML
     void cadetProfileButtonOnAction(ActionEvent event) {
-        openScreen(CADET_FOLDER + "CadetProfile.fxml", event);
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    CADET_FOLDER + "CadetProfileView.fxml"));
+            Parent root = loader.load();
+            CadetProfileController controller = loader.getController();
+            controller.initData(cadet);
+
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML

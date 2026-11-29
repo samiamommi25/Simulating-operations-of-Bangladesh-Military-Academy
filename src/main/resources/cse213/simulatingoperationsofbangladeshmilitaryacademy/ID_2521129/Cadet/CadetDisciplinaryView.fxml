@@ -25,8 +25,8 @@
         <TableView fx:id="disciplinaryRecordsTV" layoutX="129.0" layoutY="138.0" prefHeight="200.0" prefWidth="566.0">
             <columns>
                 <TableColumn fx:id="dateTC" prefWidth="143.99996662139893" text="Date" />
-                <TableColumn fx:id="offenseTC" prefWidth="161.60000610351562" text="Offense" />
-                <TableColumn fx:id="penaltyTC" prefWidth="130.39999389648438" text="Penalty" />
+                <TableColumn fx:id="offenseTC" prefWidth="161.6" text="Record ID" />
+                <TableColumn fx:id="penaltyTC" prefWidth="130.4" text="Action Taken" />
                 <TableColumn fx:id="statusTC" prefWidth="134.39999389648438" text="Status" />
             </columns>
         </TableView>
