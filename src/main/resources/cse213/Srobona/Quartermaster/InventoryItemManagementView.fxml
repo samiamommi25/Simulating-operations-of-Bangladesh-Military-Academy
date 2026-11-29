@@ -1,14 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
 
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cse213.simulatingoperationsofbangladeshmilitaryacademy.srobona.Quartermaster.Controller.InventoryManagementViewController">
+   <children>
+      <Label layoutX="28.0" layoutY="70.0" text="Find Inventory Item" />
+      <Label layoutX="28.0" layoutY="163.0" text="Inventory Item Details" />
+      <TextField fx:id="itemSearchField" layoutX="146.0" layoutY="66.0" />
+      <Button layoutX="472.0" layoutY="66.0" mnemonicParsing="false" onAction="#handleSearchItem" text="Search" />
+      <Label layoutX="42.0" layoutY="200.0" text="Item ID" />
+      <Label layoutX="42.0" layoutY="258.0" text="Quantity " />
+      <Label layoutX="42.0" layoutY="303.0" text="Storage Location " />
+      <TextField fx:id="itemIdField" layoutX="166.0" layoutY="196.0" />
+      <TextField fx:id="quantityField" layoutX="166.0" layoutY="254.0" />
+      <TextField fx:id="locationField" layoutX="166.0" layoutY="299.0" />
+      <Button layoutX="472.0" layoutY="299.0" mnemonicParsing="false" onAction="#handleSaveItem" text="Save Changes" />
+   </children>
 </AnchorPane>

@@ -1,4 +1,4 @@
-package cse213;
+package cse213.simulatingoperationsofbangladeshmilitaryacademy.srobona.Quartermaster.Controller;
 
 public class RationManagementViewController
 {

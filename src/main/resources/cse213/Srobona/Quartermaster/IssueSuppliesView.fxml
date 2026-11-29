@@ -1,14 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
 
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cse213.simulatingoperationsofbangladeshmilitaryacademy.srobona.Quartermaster.Controller.IssueSuppliesViewController">
+   <children>
+      <Label layoutX="135.0" layoutY="26.0" text="ISSUE SUPPLIES &amp; EQUIPMENT">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Label layoutX="70.0" layoutY="72.0" text="Recipient Information" />
+      <Label layoutX="70.0" layoutY="106.0" text="Select Recipient " />
+      <ComboBox fx:id="recipientComboBox" layoutX="186.0" layoutY="102.0" prefWidth="150.0" />
+      <Label layoutX="82.0" layoutY="192.0" text="Select Item" />
+      <Label layoutX="62.0" layoutY="154.0" text="Suppy Information" />
+      <ComboBox fx:id="itemComboBox" layoutX="186.0" layoutY="187.0" prefWidth="150.0" />
+      <Label layoutX="62.0" layoutY="241.0" text="Available Stock " />
+      <Label layoutX="69.0" layoutY="279.0" text="Issue Quantity " />
+      <TextField fx:id="issueQuantityField" layoutX="175.0" layoutY="275.0" />
+      <Button layoutX="245.0" layoutY="330.0" mnemonicParsing="false" onAction="#handleIssueSupplies" text="Issue Supplies" />
+      <Button layoutX="384.0" layoutY="331.0" mnemonicParsing="false" onAction="#handleClear" text="Clear" />
+   </children>
 </AnchorPane>
