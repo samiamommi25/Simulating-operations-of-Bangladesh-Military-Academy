@@ -5,15 +5,17 @@ import java.time.LocalDate;
 
 public class LeaveApplication implements Serializable {
     private String applicationId;
+    private String cadetId;
     private String leaveType;
     private LocalDate startDate;
     private LocalDate endDate;
     private String reason;
     private String status;
 
-    public LeaveApplication(String applicationId, String leaveType,
+    public LeaveApplication(String applicationId, String cadetId, String leaveType,
                             LocalDate startDate, LocalDate endDate, String reason) {
         this.applicationId = applicationId;
+        this.cadetId = cadetId;
         this.leaveType = leaveType;
         this.startDate = startDate;
         this.endDate = endDate;
@@ -38,6 +40,10 @@ public class LeaveApplication implements Serializable {
 
     public String getApplicationId() {
         return applicationId;
+    }
+
+    public String getCadetId() {
+        return cadetId;
     }
 
     public String getLeaveType() {

@@ -11,10 +11,11 @@ public class Cadet extends Users implements Serializable {
     private String address;
     private String rank;
     private String academicResult;
+    private String platoon;
 
     public Cadet(String userId, String name, String email, String password,
                  String cadetId, String batch, String phone, String emergencyContact,
-                 String address, String rank, String academicResult) {
+                 String address, String rank, String academicResult, String platoon) {
         super(userId, name, email, password);
         this.cadetId = cadetId;
         this.batch = batch;
@@ -23,6 +24,7 @@ public class Cadet extends Users implements Serializable {
         this.address = address;
         this.rank = rank;
         this.academicResult = academicResult;
+        this.platoon = platoon;
     }
 
     @Override
@@ -96,5 +98,13 @@ public class Cadet extends Users implements Serializable {
 
     public void setAcademicResult(String academicResult) {
         this.academicResult = academicResult;
+    }
+
+    public String getPlatoon() {
+        return platoon;
+    }
+
+    public void setPlatoon(String platoon) {
+        this.platoon = platoon;
     }
 }

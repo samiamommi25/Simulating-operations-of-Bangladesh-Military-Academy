@@ -5,15 +5,17 @@ import java.time.LocalDate;
 
 public class TrainingSession implements Serializable {
     private String sessionId;
+    private String platoon;
     private LocalDate date;
     private String time;
     private String activityType;
     private String location;
     private String instructorName;
 
-    public TrainingSession(String sessionId, LocalDate date, String time,
+    public TrainingSession(String sessionId, String platoon, LocalDate date, String time,
                            String activityType, String location, String instructorName) {
         this.sessionId = sessionId;
+        this.platoon = platoon;
         this.date = date;
         this.time = time;
         this.activityType = activityType;
@@ -21,7 +23,6 @@ public class TrainingSession implements Serializable {
         this.instructorName = instructorName;
     }
 
-    // returns the activity, place, date and time as one line of text
     public String getActivityDetails() {
         return activityType + " at " + location + " on " + date + " " + time
                 + " (Instructor: " + instructorName + ")";
@@ -29,6 +30,10 @@ public class TrainingSession implements Serializable {
 
     public String getSessionId() {
         return sessionId;
+    }
+
+    public String getPlatoon() {
+        return platoon;
     }
 
     public LocalDate getDate() {

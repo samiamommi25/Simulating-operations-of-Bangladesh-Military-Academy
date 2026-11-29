@@ -3,14 +3,16 @@ package cse213.simulatingoperationsofbangladeshmilitaryacademy.ID_2521129.NonUse
 import java.io.Serializable;
 
 public class AcademicResult implements Serializable {
+    private String cadetId;
     private String term;
     private String courseCode;
     private double marks;
     private String grade;
     private boolean isPublished;
 
-    public AcademicResult(String term, String courseCode, double marks,
+    public AcademicResult(String cadetId, String term, String courseCode, double marks,
                           String grade, boolean isPublished) {
+        this.cadetId = cadetId;
         this.term = term;
         this.courseCode = courseCode;
         this.marks = marks;
@@ -18,7 +20,6 @@ public class AcademicResult implements Serializable {
         this.isPublished = isPublished;
     }
 
-    // converts the marks into a grade point (4.00 scale)
     public double calculateGPA() {
         if (marks >= 80) {
             return 4.00;
@@ -40,6 +41,10 @@ public class AcademicResult implements Serializable {
             return 2.00;
         }
         return 0.00;
+    }
+
+    public String getCadetId() {
+        return cadetId;
     }
 
     public String getTerm() {

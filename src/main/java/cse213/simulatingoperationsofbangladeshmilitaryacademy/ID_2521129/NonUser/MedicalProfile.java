@@ -3,13 +3,15 @@ package cse213.simulatingoperationsofbangladeshmilitaryacademy.ID_2521129.NonUse
 import java.io.Serializable;
 
 public class MedicalProfile implements Serializable {
+    private String cadetId;
     private String fitnessStatus;
     private String allergies;
     private String lastSymptoms;
     private String examHistory;
 
-    public MedicalProfile(String fitnessStatus, String allergies,
+    public MedicalProfile(String cadetId, String fitnessStatus, String allergies,
                           String lastSymptoms, String examHistory) {
+        this.cadetId = cadetId;
         this.fitnessStatus = fitnessStatus;
         this.allergies = allergies;
         this.lastSymptoms = lastSymptoms;
@@ -18,6 +20,10 @@ public class MedicalProfile implements Serializable {
 
     public void updateSickReport(String symptoms) {
         this.lastSymptoms = symptoms;
+    }
+
+    public String getCadetId() {
+        return cadetId;
     }
 
     public String getFitnessStatus() {

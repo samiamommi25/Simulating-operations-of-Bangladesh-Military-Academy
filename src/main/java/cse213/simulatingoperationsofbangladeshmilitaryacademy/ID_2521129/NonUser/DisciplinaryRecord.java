@@ -5,20 +5,21 @@ import java.time.LocalDate;
 
 public class DisciplinaryRecord implements Serializable {
     private String recordId;
+    private String cadetId;
     private LocalDate date;
     private String actionTaken;
     private String appealJustification;
     private String appealStatus;
 
-    public DisciplinaryRecord(String recordId, LocalDate date, String actionTaken) {
+    public DisciplinaryRecord(String recordId, String cadetId, LocalDate date, String actionTaken) {
         this.recordId = recordId;
+        this.cadetId = cadetId;
         this.date = date;
         this.actionTaken = actionTaken;
         this.appealJustification = "";
         this.appealStatus = "No Appeal";
     }
 
-    // saves the justification and sets the appeal to Pending
     public boolean submitAppeal(String justification) {
         if (justification == null || justification.trim().isEmpty()) {
             return false;
@@ -33,6 +34,10 @@ public class DisciplinaryRecord implements Serializable {
 
     public String getRecordId() {
         return recordId;
+    }
+
+    public String getCadetId() {
+        return cadetId;
     }
 
     public LocalDate getDate() {
