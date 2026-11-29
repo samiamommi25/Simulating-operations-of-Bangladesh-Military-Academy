@@ -9,4 +9,6 @@ module cse213.simulatingoperationsofbangladeshmilitaryacademy {
     opens cse213.simulatingoperationsofbangladeshmilitaryacademy.ID_2521129.Cadet.Controller to javafx.fxml;
     exports cse213.simulatingoperationsofbangladeshmilitaryacademy.ID_2521129.DrillInstructor.Controller;
     opens cse213.simulatingoperationsofbangladeshmilitaryacademy.ID_2521129.DrillInstructor.Controller to javafx.fxml;
+    exports cse213.simulatingoperationsofbangladeshmilitaryacademy.Common.Controller;
+    opens cse213.simulatingoperationsofbangladeshmilitaryacademy.Common.Controller to javafx.fxml;
 }

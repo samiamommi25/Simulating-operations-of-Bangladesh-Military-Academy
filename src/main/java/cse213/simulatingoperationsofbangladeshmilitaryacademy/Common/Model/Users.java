@@ -15,21 +15,15 @@ public abstract class Users implements Serializable {
         this.password = password;
     }
 
-    public boolean login(String inputUserId, String inputPassword) {
-        return this.userId != null
-                && this.password != null
-                && this.userId.equals(inputUserId)
-                && this.password.equals(inputPassword);
+    public final boolean login(String inputUserId, String inputPassword) {
+        return this.userId.equals(inputUserId) && this.password.equals(inputPassword);
     }
 
     public void logout() {
     }
 
     public boolean changePassword(String oldPassword, String newPassword) {
-        if (this.password != null
-                && this.password.equals(oldPassword)
-                && newPassword != null
-                && !newPassword.isEmpty()) {
+        if (this.password.equals(oldPassword) && newPassword != null && !newPassword.isEmpty()) {
             this.password = newPassword;
             return true;
         }

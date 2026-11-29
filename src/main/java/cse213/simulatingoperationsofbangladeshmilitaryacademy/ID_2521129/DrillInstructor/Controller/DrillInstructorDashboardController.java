@@ -1,50 +1,85 @@
 package cse213.simulatingoperationsofbangladeshmilitaryacademy.ID_2521129.DrillInstructor.Controller;
 
+import cse213.simulatingoperationsofbangladeshmilitaryacademy.ID_2521129.DrillInstructor.Model.DrillInstructor;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.stage.Stage;
 
-public class DrillInstructorDashboardController
-{
-    @javafx.fxml.FXML
+import java.io.IOException;
+
+public class DrillInstructorDashboardController {
+    private static final String BASE = "/cse213/simulatingoperationsofbangladeshmilitaryacademy/";
+    private static final String DS_FOLDER = BASE + "ID_2521129/DrillInstructor/";
+
+    @FXML
     private Label welcomeLabel;
 
-    @javafx.fxml.FXML
-    public void initialize() {
+    private DrillInstructor instructor;
+
+    public void initData(DrillInstructor instructor) {
+        this.instructor = instructor;
+        welcomeLabel.setText("Welcome, " + instructor.getName());
     }
 
-    @javafx.fxml.FXML
-    public void remedialButtonOnAction(ActionEvent actionEvent) {
+    @FXML
+    void drillEvaluationButtonOnAction(ActionEvent event) {
+        openScreen(DS_FOLDER + "DrillEvaluation.fxml", event);
     }
 
-    @javafx.fxml.FXML
-    public void logoutButtonOnAction(ActionEvent actionEvent) {
+    @FXML
+    void rangeButtonOnAction(ActionEvent event) {
+        openScreen(DS_FOLDER + "RangeQualification.fxml", event);
     }
 
-    @javafx.fxml.FXML
-    public void scheduleButtonOnAction(ActionEvent actionEvent) {
+    @FXML
+    void fieldButtonOnAction(ActionEvent event) {
+        openScreen(DS_FOLDER + "FieldAssessment.fxml", event);
     }
 
-    @javafx.fxml.FXML
-    public void rangeButtonOnAction(ActionEvent actionEvent) {
+    @FXML
+    void scheduleButtonOnAction(ActionEvent event) {
+        openScreen(DS_FOLDER + "ScheduleSession.fxml", event);
     }
 
-    @javafx.fxml.FXML
-    public void trainingIndexButtonOnAction(ActionEvent actionEvent) {
+    @FXML
+    void remedialButtonOnAction(ActionEvent event) {
+        openScreen(DS_FOLDER + "RemedialTraining.fxml", event);
     }
 
-    @javafx.fxml.FXML
-    public void drillEvaluationButtonOnAction(ActionEvent actionEvent) {
+    @FXML
+    void incidentButtonOnAction(ActionEvent event) {
+        openScreen(DS_FOLDER + "IncidentReport.fxml", event);
     }
 
-    @javafx.fxml.FXML
-    public void incidentButtonOnAction(ActionEvent actionEvent) {
+    @FXML
+    void platoonReportButtonOnAction(ActionEvent event) {
+        openScreen(DS_FOLDER + "PlatoonReport.fxml", event);
     }
 
-    @javafx.fxml.FXML
-    public void fieldButtonOnAction(ActionEvent actionEvent) {
+    @FXML
+    void trainingIndexButtonOnAction(ActionEvent event) {
+        openScreen(DS_FOLDER + "TrainingIndex.fxml", event);
     }
 
-    @javafx.fxml.FXML
-    public void platoonReportButtonOnAction(ActionEvent actionEvent) {
+    @FXML
+    void logoutButtonOnAction(ActionEvent event) {
+        openScreen(BASE + "Common/loggingView.fxml", event);
+    }
+
+    private void openScreen(String path, ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(path));
+            Parent root = loader.load();
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
